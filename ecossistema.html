@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>InovaTu - Ecossistema e Parceiros</title>
+<style>
+/* -------------------------------------- */
+/*             PALETA DE CORES             */
+/* -------------------------------------- */
+:root {
+ --purple: #5c00d4;  /* Roxo Vibrante */
+ --purple-dark: #300060; /* Roxo Escuro Sólido */
+ --pink: #ff2379; /* Rosa/Magenta */
+ --background-base: #1a052b; /* Fundo Roxo Escuro Suave Global */
+ --text-light: #fff;  /* Texto Claro Principal */
+    --background-white: #ffffff;
+    --text-dark: #333;
+}
+
+/* -------------------------------------- */
+/*             ESTILO BASE (BODY)         */
+/* -------------------------------------- */
+html, body {
+ margin: 0;
+ padding: 0;
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ color: var(--text-light); 
+ background-color: var(--background-base); 
+ scroll-behavior: smooth;
+}
+
+/* GRADIENTE SOFT PARA O FUNDO GLOBAL */
+body {
+    background-attachment: fixed;
+    background-image:
+        radial-gradient(1200px 900px at 50% 50%, rgba(92,0,212,0.6) 0%, rgba(92,0,212,0.25) 40%, transparent 80%),
+        radial-gradient(600px 400px at 85% 15%, rgba(255,35,121,0.3) 0%, rgba(255,35,121,0.1) 30%, transparent 60%),
+        radial-gradient(800px 600px at 15% 95%, rgba(48,0,96,0.4) 0%, transparent 70%);
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+a { text-decoration: none; color: var(--text-light); transition: color 0.3s; }
+a:hover { color: var(--pink); }
+
+/* --- HEADER / FOOTER (CSS omitido para foco) --- */
+/* ---------------------------------------------------- */
+
+
+/* -------------------------------------- */
+/*       SEÇÃO 1: O QUE É O ECOSSISTEMA     */
+/* -------------------------------------- */
+.ecossistema-intro {
+    padding: 80px 5%;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.ecossistema-intro h1 {
+    font-size: 44px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+.ecossistema-intro h1 span {
+    color: var(--pink);
+}
+
+.ecossistema-intro p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 20px;
+}
+
+/* -------------------------------------- */
+/*       SEÇÃO 2: CARROSSEL DE STARTUPS   */
+/* -------------------------------------- */
+.startups-section {
+    background-color: var(--purple-dark); /* Quebra de fundo sólido */
+    padding: 80px 5%;
+    text-align: center;
+}
+
+.startups-section .section-subtitle {
+    font-size: 30px;
+    color: var(--text-light);
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+.startups-section .section-subtitle span {
+    color: #ff2379;
+}
+
+.carrossel-track {
+    display: flex; 
+    width: max-content;
+    padding: 20px 0;
+}
+
+.parceiro-item {
+    flex: 0 0 300px; 
+    margin: 0 20px;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.05); 
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: box-shadow 0.3s;
+}
+
+.parceiro-item:hover {
+    box-shadow: 0 0 15px rgba(92, 0, 212, 0.5);
+}
+
+.parceiro-logo {
+    height: 60px;
+    width: auto;
+    margin-bottom: 15px;
+    opacity: 0.8;
+}
+
+/* -------------------------------------- */
+/*           ESTILO DAS SETAS           */
+/* -------------------------------------- */
+.carrossel-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--purple);
+    color: white;
+    border: none;
+    padding: 15px 10px;
+    font-size: 24px;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 10;
+    opacity: 0.8;
+    transition: opacity 0.3s, background-color 0.3s;
+    border-radius: 5px; 
+}
+
+.carrossel-nav-btn:hover {
+    opacity: 1;
+    background-color: #4500ac; 
+}
+
+
+.carrossel-nav-btn.prev {
+    left: 10px;
+}
+
+.carrossel-nav-btn.next {
+    right: 10px; 
+}
+
+
+.parceiros-container {
+    overflow: hidden; 
+    width: 100%;
+    position: relative;
+    padding: 0 50px; 
+}
+
+/* -------------------------------------- */
+/*       SEÇÃO 3: FORMULÁRIO SEJA MEMBRO  */
+/* -------------------------------------- */
+.seja-membro-section {
+    /* ALTERAÇÃO: Herda o fundo gradiente do body para mais interesse visual */
+    padding: 30px 5%;
+    text-align: center;
+}
+.membro-form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: var(--background-white);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    color: var(--text-dark);
+}
+.membro-form-container h3 {
+    color: var(--purple-dark);
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+.membro-form-container input, .membro-form-container textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+.membro-form-container button {
+    background-color: var(--pink);
+    color: var(--text-light);
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 700;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+.membro-form-container button:hover {
+    background-color: #d11d62;
+}
+
+.membro-content-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Coluna Esquerda: Benefícios e Texto */
+.membro-beneficios {
+    flex-basis: 40%;
+    text-align: left;
+}
+
+.membro-beneficios h3 {
+    font-size: 32px;
+    color: var(--pink);
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.beneficios-lista {
+    list-style: none;
+    padding: 0;
+}
+
+.beneficios-lista li {
+    font-size: 18px;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 30px;
+    line-height: 1.5;
+}
+.beneficios-lista li::before {
+    content: '★'; /* Ícone de estrela simples */
+    color: var(--purple);
+    font-size: 1.2em;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+/* Coluna Direita: Formulário (Caixa Branca) */
+.membro-form-container {
+ width: 100%;
+    max-width: 560px; 
+    background-color: var(--background);
+    border-radius: 10px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    color: var(--text-dark);
+    padding: 28px;
+    position: relative;
+    transform: translateY(-30px);
+    border: 1px solid rgba(0,0,0,0.06);
+}
+
+.membro-form-container h3 {
+color: #fff
+}
+.membro-form-container p {
+color: #fff
+}
+
+
+/* -------------------------------------- */
+/*               HEADER (CABEÇALHO)       */
+/* -------------------------------------- */
+.header {
+    background-color: rgba(30, 5, 50, 0.85);
+    backdrop-filter: blur(10px); 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.logo img {
+    height: 40px; 
+}
+.header-nav {
+    flex-grow: 1; 
+    text-align: center;
+}
+.header-nav a {
+    color: var(--text-light);
+    margin: 0 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+.header-nav a:hover {
+    color: var(--pink);
+}
+
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.login-link {
+    color: var(--purple); 
+    font-weight: 700;
+    font-size: 15px;
+    margin-right: 20px;
+    margin-left: 20px; 
+}
+.login-link:hover {
+    color: var(--pink);
+}
+
+
+.translation-flags {
+    display: flex;
+    align-items: center;
+}
+
+.translation-flags img {
+    width: 20px;
+    margin-left: 8px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+.translation-flags img:hover {
+    opacity: 1;
+}
+
+/* -------------------------------------- */
+/*               RODAPÉ (FOOTER)           */
+/* -------------------------------------- */
+.footer {
+    padding: 30px 5%;
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+
+</style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        <img src="/logo inovatu/inovatu branco.png" alt="Logo InovaTu"> 
+    </div>
+    <nav class="header-nav">
+        <a href="home.html">Home</a>
+        <a href="ecossistema.html">Ecossistema</a> 
+        <a href="conheca-centro.html">Centro de Inovação</a> 
+        <a href="#eventos">Eventos</a>
+        <a href="news.html">News</a>
+        <a href="#contato">Fale conosco</a>
+    </nav>
+    <div class="header-actions">
+        <a href="back1.html" class="login-link">Login</a>
+
+        <div class="translation-flags">
+            <img src="/icones/brazil_8603048.png" alt="Português">
+            <img src="/icones/united-states_11873190.png" alt="English">
+        </div>
+    </div>
+</header>
+
+<section id="o-que-e-ecossistema" class="ecossistema-intro">
+    <h1>Conheça o <span>Ecossistema</span> InovaTu</h1>
+    
+    <p>
+        Um ecossistema de inovação é uma rede dinâmica e interconectada de agentes — empresas, startups, universidades, centros de pesquisa, governo e investidores — que colaboram para estimular o desenvolvimento tecnológico e o crescimento econômico regional.
+    </p>
+    <p>
+        O Ecossistema InovaTu é o nosso hub de criação e colaboração em Paracatu. Nosso objetivo é facilitar a transferência de conhecimento, promover o empreendedorismo inovador e garantir que a tradição da nossa região se conecte com o futuro da tecnologia.
+    </p>
+    <p>
+        Se você tem uma startup ou é um investidor, junte-se à nossa rede para gerar valor e impacto social.
+    </p>
+</section>
+
+<section id="startups-membros" class="startups-section">
+    <h2 class="section-subtitle">Nossos <span>Membros</span></h2>
+    
+    <div class="parceiros-container">
+        
+        <button class="carrossel-nav-btn prev" id="prev-btn">&#9664;</button>
+        
+        <button class="carrossel-nav-btn next" id="next-btn">&#9654;</button>
+        
+        <div class="carrossel-track" id="parceiros-track">
+            
+            <div class="parceiro-item">
+                <img src="/logos_startup/logo1.png" alt="Parceiro 1" class="parceiro-logo">
+                <div class="parceiro-nome">COMPANY</div>
+                <p class="parceiro-descricao">
+                    Educação e Indústria
+                </p>
+            </div>
+            
+            <div class="parceiro-item">
+                <img src="/logos_startup/logo2.png" alt="Parceiro 2" class="parceiro-logo">
+                <div class="parceiro-nome">VIET NAM</div>
+                <p class="parceiro-descricao">
+                    Mineração e Responsabilidade Social
+                </p>
+            </div>
+            
+            <div class="parceiro-item">
+                <img src="/logos_startup/logo3.png" alt="Parceiro 3" class="parceiro-logo">
+                <div class="parceiro-nome">CAKAP</div>
+                <p class="parceiro-descricao">
+                    Educação e Pesquisa
+                </p>
+            </div>
+            
+            <div class="parceiro-item">
+                <img src="/logos_startup/logo4.png" alt="Parceiro 4" class="parceiro-logo">
+                <div class="parceiro-nome">NEWSFORCE X</div>
+                <p class="parceiro-descricao">
+                    Comércio e Serviços
+                </p>
+            </div>
+            <div class="parceiro-item">
+                <img src="/iftm-logo-png_seeklogo-488000.png" alt="Parceiro 3" class="parceiro-logo">
+                <div class="parceiro-nome">IFTM</div>
+                <p class="parceiro-descricao">
+                    Instituto Federal do Trangulo Mineiro
+                </p>
+            </div>
+            <div class="parceiro-item">
+                <img src="/iftm-logo-png_seeklogo-488000.png" alt="Parceiro 3" class="parceiro-logo">
+                <div class="parceiro-nome">IFTM</div>
+                <p class="parceiro-descricao">
+                    Instituto Federal do Trangulo Mineiro
+                </p>
+            </div>
+            <div class="parceiro-item">
+                <img src="/iftm-logo-png_seeklogo-488000.png" alt="Parceiro 3" class="parceiro-logo">
+                <div class="parceiro-nome">IFTM</div>
+                <p class="parceiro-descricao">
+                    Instituto Federal do Trangulo Mineiro
+                </p>
+            </div>
+            
+        </div>
+    </div>
+    
+</section>
+
+<section id="seja-membro-cta" class="seja-membro-section">
+    
+    <div class="membro-content-wrapper">
+        
+        <div class="membro-beneficios">
+            <h3>Junte-se à Inovação e Cresça!</h3>
+            <p style="color: rgba(255, 255, 255, 0.7);">
+                Fazer parte do Ecossistema InovaTu é ter acesso direto às principais conexões de Paracatu:
+            </p>
+            <ul class="beneficios-lista">
+                <li>Acesso à infraestrutura de ponta (Salas, Lab Maker).</li>
+                <li>Rede de Mentoria e Programas de Aceleração.</li>
+                <li>Networking Estratégico com empresas e governo.</li>
+                <li>Visibilidade da sua marca e projetos no ecossistema.</li>
+                <li>Oportunidades de Investimento e Parceria.</li>
+            </ul>
+        </div>
+        
+        <div class="membro-form-container">
+            <h3>Faça Parte do Ecossistema!</h3>
+            <p style="color: #fff; margin-bottom: 25px;">Preencha o formulário para se candidatar ou agendar uma conversa com nosso time.</p>
+            <form>
+                <input type="text" placeholder="Nome Completo" required>
+                <input type="email" placeholder="E-mail Corporativo" required>
+                <input type="text" placeholder="Empresa / Área de Atuação">
+                <textarea rows="4" placeholder="Objetivo e Motivação para ser Membro"></textarea>
+                <button type="submit">Enviar Candidatura</button>
+            </form>
+        </div>
+        
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-bloco">
+        <h4>MOVIMENTO INOVATU</h4>
+        <p style="font-size: 14px;">
+            O InovaTu é o ecossistema de inovação que articula talentos, startups, empresas, investidores e instituições com o propósito de acelerar o desenvolvimento sustentável por meio da tecnologia e da inovação.
+        </p>
+    </div>
+    <div style="flex-basis: 100%; margin-top: 30px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1);">
+        <p style="margin-top: 15px;">&copy; 2025 Movimento InovaTu. Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+</body>
+</html>

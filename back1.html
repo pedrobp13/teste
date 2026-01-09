@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Área do Administrador Inovatu - Login</title>
+<style>
+
+:root {
+    --purple: #5c00d4;  /* Roxo vibrante (principal) */
+    --purple-dark: #300060; /* Roxo escuro para o card */
+    --pink:  #ff2379;  /* Rosa/Magenta (detalhe/erro) */
+    --background-base: #1a052b; /* Fundo Roxo Escuro Suave */
+    --text-light: #fff;
+}
+
+html,body{
+    height:100%;
+    margin:0;
+}
+
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte moderna para visual tech */
+    color: var(--text-light); 
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content: center; 
+    background-attachment: fixed;
+    background-color: var(--background-base); 
+    
+   
+    background-image:
+     
+        radial-gradient(1200px 900px at 50% 50%, rgba(92,0,212,0.4) 0%, rgba(92,0,212,0.15) 40%, transparent 80%),
+        
+        radial-gradient(600px 400px at 85% 15%, rgba(255,35,121,0.2) 0%, rgba(255,35,121,0.05) 30%, transparent 60%),
+        
+        radial-gradient(800px 600px at 15% 95%, rgba(48,0,96,0.3) 0%, transparent 70%);
+
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* CARD DE LOGIN */
+.login-card {
+  background: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.08), rgba(0,0,0,0.45));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 40px 50px;
+}
+
+.login-card h1 {
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+    color: var(--text-light);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.login-card h1 span {
+    color: var(--pink); 
+}
+
+.login-card h2 {
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 24px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.login-card p {
+    color: red;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+input {
+    width: 100%;
+    padding: 12px; 
+    border-radius: 6px;
+    border: none;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #333; 
+    background-color: #fff; 
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2); 
+}
+
+input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--purple); 
+}
+
+/* -------------------------------------- */
+/*               BOTÃO                 */
+/* -------------------------------------- */
+button {
+    width: 100%;
+    background: var(--purple);
+    border: none;
+    border-radius: 6px; 
+    padding: 14px; 
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background-color: #4500ac; 
+    box-shadow: 0 4px 15px rgba(92, 0, 212, 0.4); 
+}
+
+.forgot {
+    display: block;
+    text-align: right; 
+    font-size: 12px;
+    margin-bottom: 16px;
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.forgot:hover {
+    color: var(--purple); 
+    text-decoration: underline;
+}
+
+
+.error {
+    text-align: center;
+    color: var(--pink); 
+    font-size: 13px;
+    margin-top: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.inovatu-logo {
+    display: block;
+    width: 200px; 
+    margin: 0 auto 20px auto; 
+    opacity: 0.9; 
+}
+
+
+
+
+</style>
+</head>
+<body>
+
+<div class="login-card">
+    <div class="logo-container">
+        <img src="/logo inovatu/inovatu branco.png" alt="Logo Inovatu" class="inovatu-logo">
+    </div>
+    <h1>ÁREA DO <span>ADMINISTRADOR</span></h1>
+    <h2>LOGIN</h2>
+
+    <label for="email">E-mail</label>
+    <input type="email" id="email" placeholder="E-mail">
+
+    <label for="senha">Senha</label>
+    <input type="password" id="senha" placeholder="Senha">
+
+    <a href="#" class="forgot">Esqueceu a senha?</a>
+
+    <button>ACESSAR</button>
+
+    <p class="error">USUÁRIO OU SENHA INCORRETOS. TENTE NOVAMENTE.</p>
+</div>
+
+</body>
+</html>

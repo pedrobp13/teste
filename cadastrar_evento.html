@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>InovaTu - Cadastrar Evento</title>
+<style>
+/* -------------------------------------- */
+/*             PALETA DE CORES             */
+/* -------------------------------------- */
+:root {
+ --purple: #5c00d4;  /* Roxo Vibrante */
+ --purple-dark: #300060; /* Roxo Escuro Sólido */
+ --pink: #ff2379; /* Rosa/Magenta */
+ --background-base: #1a052b; 
+ --text-light: #fff;  
+}
+
+/* -------------------------------------- */
+/*             ESTILO BASE (BODY)         */
+/* -------------------------------------- */
+html, body {
+ margin: 0;
+ padding: 0;
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ color: var(--text-light); 
+ background-color: var(--background-base); 
+ scroll-behavior: smooth;
+}
+
+/* GRADIENTE SOFT PARA O FUNDO GLOBAL */
+body {
+    background-attachment: fixed;
+    background-image:
+        radial-gradient(1200px 900px at 50% 50%, rgba(92,0,212,0.6) 0%, rgba(92,0,212,0.25) 40%, transparent 80%),
+        radial-gradient(600px 400px at 85% 15%, rgba(255,35,121,0.3) 0%, rgba(255,35,121,0.1) 30%, transparent 60%),
+        radial-gradient(800px 600px at 15% 95%, rgba(48,0,96,0.4) 0%, transparent 70%);
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+a { text-decoration: none; color: var(--text-light); transition: color 0.3s; }
+a:hover { color: var(--pink); }
+
+
+/* -------------------------------------- */
+/*         CADASTRO DE EVENTOS (Estilo)    */
+/* -------------------------------------- */
+.cadastro-page-section {
+    padding: 80px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.cadastro-evento-area {
+    background-color: var(--purple-dark); /* Fundo sólido de destaque */
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 600px; /* Centraliza o formulário e limita a largura */
+    margin: 50px auto; 
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    text-align: left;
+}
+
+.cadastro-evento-area h1 {
+    color: var(--pink);
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: 800;
+}
+
+.cadastro-evento-area p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Estilos de Input e Botões */
+.cadastro-evento-area input, .cadastro-evento-area textarea, .cadastro-evento-area select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(0, 0, 0, 0.2);
+    color: var(--text-light);
+    box-sizing: border-box;
+}
+/* Força a cor do texto para ser clara nos elementos de formulário */
+.cadastro-evento-area input::placeholder,
+.cadastro-evento-area textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.cadastro-evento-area button[type="submit"] {
+    background-color: var(--pink);
+    color: var(--text-light);
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 700;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+.cadastro-evento-area button[type="submit"]:hover {
+    background-color: #d11d62;
+}
+
+.voltar-btn {
+    display: inline-block;
+    color: var(--text-light) !important;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    transition: background-color 0.3s;
+}
+.voltar-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* -------------------------------------- */
+/*               HEADER (CABEÇALHO)       */
+/* -------------------------------------- */
+.header {
+    background-color: rgba(30, 5, 50, 0.85);
+    backdrop-filter: blur(10px); 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.logo img {
+    height: 40px; 
+}
+.header-nav {
+    flex-grow: 1; 
+    text-align: center;
+}
+.header-nav a {
+    color: var(--text-light);
+    margin: 0 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+.header-nav a:hover {
+    color: var(--pink);
+}
+
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.login-link {
+    color: var(--purple); 
+    font-weight: 700;
+    font-size: 15px;
+    margin-right: 20px;
+    margin-left: 20px; 
+}
+.login-link:hover {
+    color: var(--pink);
+}
+
+
+.translation-flags {
+    display: flex;
+    align-items: center;
+}
+
+.translation-flags img {
+    width: 20px;
+    margin-left: 8px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+.translation-flags img:hover {
+    opacity: 1;
+}
+
+/* -------------------------------------- */
+/*               RODAPÉ (FOOTER)           */
+/* -------------------------------------- */
+.footer {
+    padding: 30px 5%;
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        <img src="/logo inovatu/inovatu branco.png" alt="Logo InovaTu"> 
+    </div>
+    <nav class="header-nav">
+        <a href="home.html">Home</a>
+        <a href="ecossistema.html">Ecossistema</a> 
+        <a href="conheca-centro.html">Centro de Inovação</a> 
+        <a href="#eventos">Eventos</a>
+        <a href="news.html">News</a>
+        <a href="#contato">Fale conosco</a>
+    </nav>
+    <div class="header-actions">
+        <a href="back1.html" class="login-link">Login</a>
+
+        <div class="translation-flags">
+            <img src="/icones/brazil_8603048.png" alt="Português">
+            <img src="/icones/united-states_11873190.png" alt="English">
+        </div>
+    </div>
+</header>
+
+<section class="cadastro-page-section">
+    
+    <a href="eventos.html" class="voltar-btn">← Voltar para Agenda</a>
+
+    <div class="cadastro-evento-area">
+        <h1>Cadastre Seu Evento</h1>
+        <p>Preencha os dados abaixo para submeter seu evento à Agenda Colaborativa. Ele passará por aprovação administrativa antes de ser publicado.</p>
+        
+        <form>
+            <input type="text" placeholder="Nome Completo / Responsável" required>
+            <input type="email" placeholder="E-mail de Contato" required>
+            
+            <hr style="border: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); margin: 25px 0;">
+
+            <input type="text" placeholder="Nome do Evento" required>
+            
+            <div style="display: flex; gap: 10px;">
+                <input type="date" placeholder="Data" required style="width: 50%;">
+                <input type="time" placeholder="Hora" required style="width: 50%;">
+            </div>
+            
+            <select required>
+                <option value="">Local do Evento (Online/Físico)</option>
+                <option value="online">Online</option>
+                <option value="fisico">Endereço Físico</option>
+                <option value="hibrido">Híbrido</option>
+            </select>
+            
+            <input type="text" placeholder="Público-alvo (Ex: Comunidade, Startups, Estudantes)" required>
+            <input type="url" placeholder="Link de Inscrição (URL do Sympla, Eventbrite, etc.)" required>
+            
+            <textarea rows="6" placeholder="Descrição Detalhada do Evento" required></textarea>
+            
+            <button type="submit">Submeter para Aprovação</button>
+        </form>
+
+        <p style="font-size: 13px; color: var(--pink); margin-top: 15px;">
+            *Sua solicitação será analisada pela equipe do InovaTu em até 48 horas.
+        </p>
+    </div>
+
+</section>
+
+<footer class="footer">
+    <div class="footer-bloco">
+        <h4>MOVIMENTO INOVATU</h4>
+        <p style="font-size: 14px;">
+            O InovaTu é o ecossistema de inovação que articula talentos, startups, empresas, investidores e instituições com o propósito de acelerar o desenvolvimento sustentável por meio da tecnologia e da inovação.
+        </p>
+    </div>
+    <div style="flex-basis: 100%; margin-top: 30px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1);">
+        <p style="margin-top: 15px;">&copy; 2025 Movimento InovaTu. Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+</body>
+</html>

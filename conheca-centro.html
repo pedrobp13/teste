@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>InovaTu - Conheça o Centro de Inovação</title>
+<style>
+/* -------------------------------------- */
+/*             PALETA DE CORES             */
+/* -------------------------------------- */
+:root {
+ --purple: #5c00d4;  /* Roxo Vibrante */
+  --purple-dark: #300060; /* Roxo Escuro Sólido */
+  --pink: #ff2379;   /* Rosa/Magenta */
+  --background-base: #1a052b; /* Fundo Roxo Escuro Suave Global */
+  --text-light: #fff;   /* Texto Claro Principal */
+}
+
+/* -------------------------------------- */
+/*             ESTILO BASE (BODY)         */
+/* -------------------------------------- */
+html, body {
+ margin: 0;
+ padding: 0;
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ color: var(--text-light); 
+ background-color: var(--background-base); 
+ scroll-behavior: smooth;
+}
+
+/* GRADIENTE SOFT PARA O FUNDO GLOBAL */
+body {
+ background-attachment: fixed;
+ background-image:
+ radial-gradient(1200px 900px at 50% 50%, rgba(92,0,212,0.6) 0%, rgba(92,0,212,0.25) 40%, transparent 80%),
+ radial-gradient(600px 400px at 85% 15%, rgba(255,35,121,0.3) 0%, rgba(255,35,121,0.1) 30%, transparent 60%),
+ radial-gradient(800px 600px at 15% 95%, rgba(48,0,96,0.4) 0%, transparent 70%);
+ background-size: cover;
+ background-repeat: no-repeat;
+}
+
+a { text-decoration: none; color: var(--text-light); transition: color 0.3s; }
+a:hover { color: var(--pink); }
+
+/* --- HEADER / FOOTER (CSS para garantir consistência) --- */
+/* (Para brevidade, apenas as classes gerais estão aqui. O CSS completo do Header/Footer deve ser inserido.) */
+.header {
+  background-color: rgba(30, 5, 50, 0.85); 
+ backdrop-filter: blur(10px); 
+ box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+ padding: 15px 5%;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ position: sticky;
+ top: 0;
+ z-index: 1000;
+}
+.logo img { height: 40px; }
+.header-nav { flex-grow: 1; text-align: center; }
+.header-nav a { color: var(--text-light); margin: 0 15px; font-weight: 600; text-transform: uppercase; }
+.header-nav a.active-page { color: var(--pink); text-shadow: 0 0 5px var(--pink); } /* Destaque para a página atual */
+.header-nav a:hover { color: var(--pink); }
+.header-actions { display: flex; align-items: center; }
+.login-link { color: var(--purple); font-weight: 700; font-size: 15px; margin-right: 20px; margin-left: 20px; }
+.translation-flags { display: flex; align-items: center; }
+.translation-flags img { width: 20px; margin-left: 8px; cursor: pointer; opacity: 0.7; transition: opacity 0.3s; }
+.footer {
+    background-color: var(--purple-dark); 
+    padding: 30px 5%;
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------------------------------------------------- */
+
+
+/* -------------------------------------- */
+/*       SEÇÃO PRINCIPAL (VÍDEO E DESCRIÇÃO)     */
+/* -------------------------------------- */
+.intro-section {
+    padding: 30px 5% 60px 5%; /* Mantém o padding de baixo em 60px */
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.intro-section h1 {
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+.intro-section h1 span {
+    color: var(--pink);
+}
+
+/* Container Responsivo para Vídeo */
+.video-apresentacao-container {
+    position: relative;
+    width: 95%;
+    max-width: 1100px; /* Garante que ele não ultrapasse a área de leitura */
+    padding-bottom: 56.25%; /* Relação 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    margin-bottom: 80px;
+    margin: 40px auto 60px;
+}
+.video-apresentacao-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+
+/* -------------------------------------- */
+/*       APRESENTAÇÃO DAS SALAS       */
+/* -------------------------------------- */
+.salas-section {
+    background-color: var(--purple-dark); /* Quebra de fundo sólido */
+    padding: 100px 5%;
+    text-align: center;
+}
+
+.salas-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 40px auto;
+}
+
+.sala-card {
+    width: 280px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: left;
+}
+
+.sala-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(92, 0, 212, 0.6);
+}
+
+.sala-card-image {
+    width: 100%;
+    height: 180px;
+    background-color: rgba(255, 255, 255, 0.15);
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sala-card-content {
+    padding: 15px;
+}
+
+.sala-card-content h3 {
+    color: var(--pink);
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.sala-card-content p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 15px;
+}
+
+/* -------------------------------------- */
+/*       ESTILO DO BOTÃO CTA FINAL       */
+/* -------------------------------------- */
+.agendar-cta-final {
+    display: inline-block;
+    background-color: var(--pink); /* Destaque Rosa para o CTA de Agendamento */
+    color: var(--text-light) !important;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 30px;
+    box-shadow: 0 4px 15px rgba(255, 35, 121, 0.4);
+    transition: background-color 0.3s;
+}
+
+.agendar-cta-final:hover {
+    background-color: #d11d62; /* Rosa mais escuro no hover */
+}
+
+
+.cta-agendamento-info {
+    font-size: 18px;
+    color: var(--pink);
+    font-weight: 600;
+    margin-top: 60px;
+    text-shadow: 0 0 5px rgba(255, 35, 121, 0.2);
+}
+
+/* -------------------------------------- */
+/*           ESTILO DO DROPDOWN           */
+/* -------------------------------------- */
+
+/* Certifique-se que o nav usa flex/grid para alinhar tudo */
+.header-nav {
+    display: flex; /* Adiciona esta linha para alinhar os itens */
+    justify-content: center;
+    flex-grow: 1;
+}
+
+/* Novo Container Dropdown */
+.nav-item-dropdown {
+    position: relative;
+    /* CHAVE: Display inline-block garante que ele fique na mesma linha */
+    display: inline-block; 
+    margin: 0 15px; /* Espaçamento igual aos outros links */
+}
+
+/* Link principal do dropdown */
+.nav-item-dropdown .nav-link {
+    /* Garante que o link do Centro de Inovação se comporte como os outros */
+    color: var(--text-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 15px 0; 
+    display: block;
+}
+
+/* Oculto por Padrão */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%; 
+    left: 50%;
+    transform: translateX(-50%); 
+    min-width: 220px;
+    
+    /* Estilo Dark/Soft */
+    background-color: var(--purple-dark); 
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    padding: 10px 0;
+    z-index: 1100;
+}
+
+/* Links internos do Dropdown */
+.dropdown-menu a {
+    color: var(--text-light);
+    padding: 10px 20px;
+    display: block;
+    text-align: left;
+    white-space: nowrap;
+    text-transform: uppercase;
+    margin: 0; /* Remove margem que estava separando os links */
+}
+
+.dropdown-menu a:hover {
+    background-color: var(--purple); 
+    color: var(--text-light);
+}
+
+/* MOSTRAR NO HOVER */
+.nav-item-dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* -------------------------------------- */
+/*           SEÇÃO O QUE É (QUEBRA)      */
+/* -------------------------------------- */
+.oque-e-section {
+    
+    padding: 80px 5%;
+    text-align: left;
+}
+
+.oque-e-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 50px;
+}
+
+.oque-e-container h2 {
+    flex-basis: 30%; /* Título na coluna mais estreita */
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--pink); /* Cor de destaque */
+    margin-top: 0;
+    text-transform: uppercase;
+}
+
+.oque-e-container .texto-completo {
+    flex-basis: 70%; /* Texto na coluna mais larga */
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        <img src="/logo inovatu/inovatu branco.png" alt="Logo InovaTu"> 
+    </div>
+    <nav class="header-nav">
+        <a href="home.html">Home</a>
+        <a href="ecossistema.html">Ecossistema</a> 
+        <a href="conheca-centro.html">Centro de Inovação</a> 
+        <a href="#eventos">Eventos</a>
+        <a href="news.html">News</a>
+        <a href="#contato">Fale conosco</a>
+    </nav>
+    <div class="header-actions">
+        <a href="back1.html" class="login-link">Login</a>
+
+        <div class="translation-flags">
+            <img src="/icones/brazil_8603048.png" alt="Português">
+            <img src="/icones/united-states_11873190.png" alt="English">
+        </div>
+    </div>
+</header>
+
+<section id="conheca-intro" class="intro-section">
+    <h1>Conheça o <span>Centro de Inovação</span> InovaTu</h1>
+
+    <div class="video-apresentacao-container">
+        
+        <video controls autoplay muted loop>
+            <source src="/fotos_centro/INOVAÇÃO 3D.mp4" type="video/mp4">
+            Seu navegador não suporta a tag de vídeo.
+        </video>
+        </div>
+</section>
+
+<section id="o-que-e" class="oque-e-section">
+    <div class="oque-e-container">
+        
+        <h2>O que é o Centro de Inovação?</h2>
+        
+        <div class="texto-completo">
+            <p>
+                O Centro de Inovação InovaTu é a infraestrutura física e conceitual que centraliza o ecossistema de Paracatu. É um espaço moderno e colaborativo, projetado para impulsionar o desenvolvimento de novas ideias, projetos e soluções tecnológicas, atuando como um hub para empresas, startups e a comunidade acadêmica.
+            </p>
+            <p>
+                Oferecemos acesso a laboratórios, salas de reunião equipadas com tecnologia de ponta e ambientes de coworking que facilitam a troca de conhecimento, a mentoria e o *networking*. Nosso objetivo é transformar a teoria em prática, acelerando a diversificação econômica da região.
+            </p>
+        </div>
+        
+    </div>
+</section>
+
+
+<section id="salas-disponiveis" class="salas-section">
+    
+    <h2 class="section-title">Conheça as Nossas <span>Salas</span></h2>
+    
+    <div class="salas-container">
+
+        <div class="sala-card">
+            <div class="sala-card-image" style="background-image: url('/fotos_centro/foto2.png');"></div>
+            <div class="sala-card-content">
+                <h3>Sala de Reunião</h3>
+                <p>Espaço para grandes eventos, palestras e pitchs. Capacidade para 100 pessoas e sistema de som profissional.</p>
+            </div>
+        </div>
+
+         <div class="sala-card">
+            <div class="sala-card-image" style="background-image: url('/fotos_centro/foto4.png');"></div>
+            <div class="sala-card-content">
+                <h3>Sala de Treinamento 1</h3>
+                <p>Ambiente focado em prototipagem, testes e desenvolvimento de hardware. Contém impressoras 3D e bancadas.</p>
+            </div>
+        </div>
+
+         <div class="sala-card">
+            <div class="sala-card-image" style="background-image: url('/fotos_centro/foto5.png');"></div>
+            <div class="sala-card-content">
+                <h3>Sala de Treinamento 2</h3>
+                <p>Ambiente focado em prototipagem, testes e desenvolvimento de hardware. Contém impressoras 3D e bancadas.</p>
+            </div>
+        </div>
+
+         <div class="sala-card">
+            <div class="sala-card-image" style="background-image: url('/fotos_centro/foto3.png');"></div>
+            <div class="sala-card-content">
+                <h3>Laboratório Maker</h3>
+                <p>Ambiente focado em prototipagem, testes e desenvolvimento de hardware. Contém impressoras 3D e bancadas.</p>
+            </div>
+        </div>
+
+    </div>
+    
+    <div class="cta-agendamento-info">
+        Lembre-se: Qualquer pessoa da comunidade ou empresa parceira pode agendar as salas.
+    </div>
+
+    <a href="agendar_sala.html" class="agendar-cta-final">
+        AGENDAR UMA SALA AGORA
+    </a>
+
+</section>
+    
+
+
+<footer class="footer">
+    <div class="footer-bloco">
+        <h4>MOVIMENTO INOVATU</h4>
+        <p style="font-size: 14px;">
+            O InovaTu é o ecossistema de inovação que articula talentos, startups, empresas, investidores e instituições com o propósito de acelerar o desenvolvimento sustentável por meio da tecnologia e da inovação.
+        </p>
+    </div>
+    <div style="flex-basis: 100%; margin-top: 30px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1);">
+        <p style="margin-top: 15px;">&copy; 2025 Movimento InovaTu. Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+</body>
+</html>

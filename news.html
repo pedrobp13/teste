@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>InovaTu - Portal de Notícias</title>
+<style>
+/* -------------------------------------- */
+/*             PALETA DE CORES             */
+/* -------------------------------------- */
+:root {
+ --purple: #5c00d4;  /* Roxo Vibrante (Ação/Destaque) */
+ --purple-dark: #300060; /* Roxo Escuro Sólido */
+ --pink: #ff2379; /* Rosa/Magenta (Detalhe/Accent) */
+ --background-base: #1a052b; /* Fundo Roxo Escuro Suave Global */
+ --text-light: #fff;  /* Texto Claro Principal */
+}
+
+/* -------------------------------------- */
+/*             ESTILO BASE (BODY)         */
+/* -------------------------------------- */
+html, body {
+ margin: 0;
+ padding: 0;
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ color: var(--text-light); 
+ background-color: var(--background-base); 
+ scroll-behavior: smooth;
+}
+
+/* GRADIENTE SOFT PARA O FUNDO GLOBAL */
+body {
+ background-attachment: fixed;
+ background-image:
+ radial-gradient(1200px 900px at 50% 50%, rgba(92,0,212,0.6) 0%, rgba(92,0,212,0.25) 40%, transparent 80%),
+ radial-gradient(600px 400px at 85% 15%, rgba(255,35,121,0.3) 0%, rgba(255,35,121,0.1) 30%, transparent 60%),
+ radial-gradient(800px 600px at 15% 95%, rgba(48,0,96,0.4) 0%, transparent 70%);
+ background-size: cover;
+ background-repeat: no-repeat;
+}
+
+a { text-decoration: none; color: var(--text-light); transition: color 0.3s; }
+a:hover { color: var(--pink); }
+
+/* --- HEADER / FOOTER (AQUI VAI O CSS COMPLETO) --- */
+/* (Estou omitindo o código completo aqui para foco, mas ele deve ser inserido.) */
+.header {
+    background-color: rgba(30, 5, 50, 0.85);
+    backdrop-filter: blur(10px); 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.logo img {
+    height: 40px; 
+}
+.header-nav {
+    flex-grow: 1; 
+    text-align: center;
+}
+.header-nav a {
+    color: var(--text-light);
+    margin: 0 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+.header-nav a:hover {
+    color: var(--pink);
+}
+
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.login-link {
+    color: var(--purple); 
+    font-weight: 700;
+    font-size: 15px;
+    margin-right: 20px;
+    margin-left: 20px; 
+}
+.login-link:hover {
+    color: var(--pink);
+}
+
+
+.translation-flags {
+    display: flex;
+    align-items: center;
+}
+
+.translation-flags img {
+    width: 20px;
+    margin-left: 8px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+.translation-flags img:hover {
+    opacity: 1;
+}
+/* -------------------------------------- */
+/*               RODAPÉ (FOOTER)           */
+/* -------------------------------------- */
+.footer {
+    background-color: var(--purple-dark); 
+    padding: 30px 5%;
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+}
+/* ---------------------------------------------------- */
+
+
+/* -------------------------------------- */
+/*           PÁGINA NEWS (BLOG)         */
+/* -------------------------------------- */
+.news-page-section {
+    padding: 80px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.page-title-news {
+    font-size: 48px;
+    color: var(--pink); /* Título principal em rosa */
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.page-sub-title-news {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 60px;
+}
+
+/* Container de Listagem de Notícias */
+.news-list-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas de largura igual */
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+/* Card de Notícia (Reutilizando a estética que você gostou) */
+.news-full-card {
+    padding: 20px;
+    border-radius: 12px;
+    text-align: left;
+    overflow: hidden;
+    
+    /* Base do estilo iluminado e dark */
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(92, 0, 212, 0.4); /* Borda roxa sutil */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.news-full-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(92, 0, 212, 0.6);
+}
+
+.news-card-image {
+    width: 100%;
+    height: 180px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    background-size: cover; 
+    background-position: center;
+}
+
+.news-full-card h3 {
+    font-size: 22px;
+    color: var(--text-light);
+    margin-top: 0;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.news-full-card p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.news-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 10px;
+}
+
+.news-card-data {
+    font-size: 12px;
+    color: var(--pink);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.news-card-leia-mais {
+    font-size: 14px;
+    color: var(--purple);
+    font-weight: 700;
+}
+.news-card-leia-mais:hover {
+    color: var(--pink);
+}
+
+/* Estilo do Botão VER MAIS para Paginação */
+.load-more-btn {
+    background-color: var(--purple-dark);
+    color: var(--text-light);
+    padding: 16px 50px; 
+    border-radius: 8px;
+    border: 2px solid var(--pink);
+    font-weight: 800; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+}
+
+.load-more-btn:hover {
+    background-color: var(--purple);
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        <img src="/logo inovatu/inovatu branco.png" alt="Logo InovaTu"> 
+    </div>
+    <nav class="header-nav">
+        <a href="home.html">Home</a>
+        <a href="ecossistema.html">Ecossistema</a> 
+        <a href="conheca-centro.html">Centro de Inovação</a> 
+        <a href="#eventos">Eventos</a>
+        <a href="news.html">News</a>
+        <a href="#contato">Fale conosco</a>
+    </nav>
+    <div class="header-actions">
+        <a href="back1.html" class="login-link">Login</a>
+
+        <div class="translation-flags">
+            <img src="/icones/brazil_8603048.png" alt="Português">
+            <img src="/icones/united-states_11873190.png" alt="English">
+        </div>
+    </div>
+</header>
+
+
+<section id="portal-news" class="news-page-section">
+    
+    <div class="page-title-news">Portal de Notícias</div>
+    <div class="page-sub-title-news">Últimas notícias, comunicados e acontecimentos do ecossistema Inovatu.</div>
+
+    <div class="news-list-container">
+        
+        <a href="URL_PAGINA_INTERNA_NOTICIA_1" class="news-full-card">
+            <div class="news-card-image" style="background-image: url('/foto news/noticia1.png');"></div>
+            
+            <h3>É HOJE!!! acontece o 2º aulão da federal</h3>
+            <p>
+                O momento mais esperado chegou: o 2º Aulão da Federal acontece hoje, a partir das 19h, no Bar Saca Rolha  Bairro Santana! 🍀✨
+            </p>
+            <div class="news-card-footer">
+                <span class="news-card-data">28 DE OUT DE 2025</span>
+                <span class="news-card-leia-mais">Leia Mais &rarr;</span>
+            </div>
+        </a>
+        
+        <a href="internonews.html" class="news-full-card">
+            <div class="news-card-image" style="background-image: url('/foto news/noticia2.png');"></div>
+
+            <h3>Inscrições abertas para a Vitrine Sebrae Startups</h3>
+            <p>
+                Se você tem uma startup com soluções voltadas para PMEs e quer ganhar visibilidade, conquistar novos clientes e aumentar seu impacto econômico, essa é a sua chance!
+            </p>
+            <div class="news-card-footer">
+                <span class="news-card-data">25 DE OUT DE 2025</span>
+                <span class="news-card-leia-mais">Leia Mais &rarr;</span>
+            </div>
+        </a>
+
+        <a href="URL_PAGINA_INTERNA_NOTICIA_3" class="news-full-card">
+            <div class="news-card-image" style="background-image: url('/foto news/noticia3.png');"></div>
+
+            <h3>Paracatu marcou presença no Minas Summit 2025!</h3>
+            <p>
+                Foram dois dias incríveis – 05 e 06 de junho – de muito conhecimento, conexões valiosas e inspiração em Belo Horizonte, vivenciando o que há de mais atual em inovação e empreendedorismo!
+            </p>
+            <div class="news-card-footer">
+                <span class="news-card-data">20 DE OUT DE 2025</span>
+                <span class="news-card-leia-mais">Leia Mais &rarr;</span>
+            </div>
+        </a>
+
+        <a href="URL_PAGINA_INTERNA_NOTICIA_4" class="news-full-card">
+            <div class="news-card-image" style="background-image: url('/foto news/noticia4.png');"></div>
+
+            <h3>O IFTM Campus Paracatu marcou presença na Campus Party Brasil!</h3>
+            <p>
+                Nossos estudantes mergulharam no universo da inovação, tecnologia e empreendedorismo, levando projetos, participando de workshops e vivendo experiências incríveis! 🌐💡
+            </p>
+            <div class="news-card-footer">
+                <span class="news-card-data">15 DE OUT DE 2025</span>
+                <span class="news-card-leia-mais">Leia Mais &rarr;</span>
+            </div>
+        </a>
+
+        
+        
+    </div>
+    
+    <a href="#proxima-pagina" class="load-more-btn">Carregar Mais Notícias</a>
+
+</section>
+
+
+<footer class="footer">
+    <div class="footer-bloco">
+        <h4>MOVIMENTO INOVATU</h4>
+        <p style="font-size: 14px;">
+            O InovaTu é o ecossistema de inovação que articula talentos, startups, empresas, investidores e instituições com o propósito de acelerar o desenvolvimento sustentável por meio da tecnologia e da inovação.
+        </p>
+    </div>
+    <div style="flex-basis: 100%; margin-top: 30px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1);">
+        <p style="margin-top: 15px;">&copy; 2025 Movimento InovaTu. Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+</body>
+</html>
